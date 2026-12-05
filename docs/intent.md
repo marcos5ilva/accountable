@@ -27,9 +27,24 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 - **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes.
 - **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done.
 
+### Business rules
+
+- **Usual probability of close by stage**: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100%, Lost 0%.
+- **Closing a deal**: when a deal moves to Won or Lost, its close date becomes today, as its actual close date. It can still be edited by hand.
+- **Late deal**: a deal whose stage is not Won or Lost and whose expected close date is before today.
+- **Main contact**: a deal's main contact must belong to the deal's organization. The contact picker lists only that organization's contacts.
+- **Where activities show**: an activity logged on a contact shows in that contact's timeline. An activity logged on a deal shows in the deal's timeline and in its main contact's timeline.
+- **Required fields**: an organization needs a name. A contact needs a name, and its email must be valid if one is given. A deal needs a name, a stage and a value of zero or more. An activity needs a type, a description and a date. Every other field is optional.
+- **Deleting**, with the confirm dialog saying how many linked records are affected:
+  - An organization: its contacts and deals are kept, with no organization.
+  - A contact: its activities are deleted. Deals where it was the main contact are kept, with no main contact.
+  - A deal: its activities are deleted.
+- **Dashboard period**: the month-by-month charts of deals won and revenue won cover the last 12 months, including the current one, by each won deal's close date.
+- **Pipeline columns**: the board shows all six stages, Won and Lost included. Dragging a card to Won or Lost closes the deal. Won and Lost deals don't count towards the open totals or expected revenue.
+
 ### Sample data
 
-Accountable comes with realistic sample data, so every screen looks alive the first time it starts: organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
+Accountable comes with realistic sample data, so every screen looks alive the first time it starts: about 15 organizations across several industries, about 40 contacts and about 30 deals. They include contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
 
 ### Look and feel
 
@@ -42,6 +57,7 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 
 ## Constraints
 
+- It stays quick to use with up to a few thousand records of each kind.
 - The technology in `docs/TECH_STACK.md`.
 - It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use.
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
@@ -58,6 +74,8 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 6. The dashboard's figures match the data, and they reflect a deal marked won or a new follow-up.
 7. Every screen is sharp, modern and professional, and follows the brand. The dashboard is visually stunning, with a line chart, a bar chart and a visual of the pipeline.
 8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console. Passing tests is necessary, but it isn't enough.
+
+The MVP is done when all eight criteria are met. There is no fixed deadline.
 
 ## Open questions
 
