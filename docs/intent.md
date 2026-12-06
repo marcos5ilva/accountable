@@ -31,9 +31,17 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 
 - **Usual probability of close by stage**: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100%, Lost 0%.
 - **Closing a deal**: when a deal moves to Won or Lost, its close date becomes today, as its actual close date. It can still be edited by hand.
+- **Probability set by hand**: if a deal's stage and probability are both changed in the same save, the probability entered by hand wins. If only the stage changes, the deal takes the new stage's usual probability. Moving a card on the pipeline always applies the usual probability.
+- **Reopening a deal**: when a Won or Lost deal moves back to an open stage, its close date is kept and becomes its expected close date again. If that date has passed, the deal shows as late.
 - **Late deal**: a deal whose stage is not Won or Lost and whose expected close date is before today.
-- **Main contact**: a deal's main contact must belong to the deal's organization. The contact picker lists only that organization's contacts.
-- **Where activities show**: an activity logged on a contact shows in that contact's timeline. An activity logged on a deal shows in the deal's timeline and in its main contact's timeline.
+- **Today**: the date on the computer Accountable runs on.
+- **Main contact**: a deal's main contact must belong to the deal's organization. The contact picker lists only that organization's contacts. A deal with no organization can only have a main contact who also has no organization.
+  - Changing a deal's organization clears its main contact if they no longer match, and the form warns before saving.
+  - Moving a contact to another organization clears them as main contact on the old organization's deals, and the form says how many deals are affected.
+- **Stage changes**: each change of stage, including Won and Lost, is recorded with its date and time. These entries show in timelines and recent activity, can't be edited or deleted, and are deleted with their deal.
+- **Where activities show**: an activity logged on a contact shows in that contact's timeline. An activity logged on a deal shows in the deal's timeline and in the timeline of whoever is its main contact now, labelled with the deal's name. Stage changes show in the same places.
+- **Sales funnel**: each step of the funnel shows the total value of the deals that have reached that stage or a later one. A Lost deal counts up to the furthest stage it reached before it was lost. Won is the last step, and Lost is shown beside the funnel as its own figure.
+- **Money**: amounts are shown as `$48,200`, and headings and dashboard figures say USD, such as "Open pipeline (USD)". Large dashboard figures may be shortened, such as `$1.2M`, with the full amount on hover.
 - **Required fields**: an organization needs a name. A contact needs a name, and its email must be valid if one is given. A deal needs a name, a stage and a value of zero or more. An activity needs a type, a description and a date. Every other field is optional.
 - **Deleting**, with the confirm dialog saying how many linked records are affected:
   - An organization: its contacts and deals are kept, with no organization.
@@ -44,11 +52,13 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 
 ### Sample data
 
-Accountable comes with realistic sample data, so every screen looks alive the first time it starts: about 15 organizations across several industries, about 40 contacts and about 30 deals. They include contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
+Accountable comes with realistic sample data, so every screen looks alive the first time it starts: about 15 organizations across several industries, about 40 contacts and about 30 deals. They include contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue. Each deal has a stage history that matches its current stage, so the funnel looks right from the start. The sample dates are worked out from the day the data is loaded, so the data looks current whenever it's reset.
 
 ### Look and feel
 
 The look follows Accountable's brand guidelines, which take priority over any general design guidance. The MVP is light mode, designed for a laptop or desktop screen.
+
+The brand has five colours for things shown side by side, and the pipeline has six stages. The open stages use Sea Green, Marigold, Coral and Cerulean in that order, Won uses Midnight and Lost a neutral slate. Raspberry is kept for alerts only: late deals, overdue follow-ups and delete buttons. Small text is always easy to read: brand colours that are too light to read as text on white are darkened when used for text.
 
 ## Affected users and systems
 
@@ -59,7 +69,7 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 
 - It stays quick to use with up to a few thousand records of each kind.
 - The technology in `docs/TECH_STACK.md`.
-- It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use.
+- It runs locally with one documented command that works on Mac, Linux and Windows, and needs no internet connection to use, so fonts and everything else it needs come with the app.
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch.
 - Not in the MVP: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.

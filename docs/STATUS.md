@@ -1,3 +1,5 @@
 The project has not yet started.
 
 - 2026-12-05: `docs/intent.md` refined after an interview with the product owner. It now has business rules (stage probabilities, deleting, closing deals, required fields, where activities show), the dashboard period, the sample data size, a performance target and the definition of done. No code yet.
+- 2026-12-06: `docs/spec.md` written: requirements and design for the MVP, following the brand guidelines. It opens with 15 concerns, each with a proposed resolution, for the product owner to confirm before the build starts. No code yet.
+- 2026-12-06: the product owner accepted all 15 resolutions in `docs/spec.md`. `docs/intent.md` now has the new business rules (hand-set probability, reopening deals, main contact when organizations change, stage history, funnel, money format, today), stage colours and sample-data dates. `docs/TECH_STACK.md` now covers bundled fonts, list loading, money in cents, card order, the database path and the Chrome requirement for tests.
