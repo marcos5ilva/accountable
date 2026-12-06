@@ -104,7 +104,7 @@ Requirement IDs are used by the tests. "Must" items are needed for the MVP to be
 
 ### 2.9 Pipeline
 
-- **R-PIPE-1** Six columns, one per stage, in order. Each column header shows the stage name, the number of deals, the total value and the expected revenue.
+- **R-PIPE-1** All six stages are on the board, in order: four open-stage columns, with Won and Lost as panels in a side column (see 4.4). Each open column header shows the stage name, the number of deals, the total value and the expected revenue; Won and Lost show their count and total value.
 - **R-PIPE-2** A header above the board shows total value and expected revenue of open deals.
 - **R-PIPE-3** Dragging a card to another column changes its stage (and so probability and, for Won and Lost, close date). Dragging within a column changes its place. The card stays where it is dropped, after a refresh.
 - **R-PIPE-4** Totals update as soon as the card is dropped (optimistic update). If the save fails, the card goes back and a message says so.
@@ -296,12 +296,13 @@ Routes: `/` Dashboard, `/organizations`, `/organizations/:id`, `/contacts`, `/co
 - A header panel with name, key facts as label–value pairs, chips, and Edit and Delete buttons.
 - Below, two columns: left (wider) the timeline with "Log activity"; right the linked records (organization, contacts, deals) as compact lists.
 
-**Pipeline**
-- A summary strip: "Open pipeline $1.24M · Expected revenue $512,300 · 23 open deals".
-- Six columns of equal width (min 260px), each on a pale tint of its stage colour, with a header showing a colour dot, name, count, total and expected revenue, and a "+" button.
-- Cards are white, 12px radius, with name (semibold), organization (muted), value (mono) and a row with probability and close date. Late cards show the Late badge.
-- While dragging, the card lifts with a stronger shadow and the target column's tint deepens. A placeholder shows where it will land.
-- Won and Lost columns are slightly narrower and their cards are compact.
+**Pipeline** (chosen design: mockup B, "Ledger", `docs/mockups/b-ledger-pipeline.html` and `.png`, chosen 2026-12-06)
+- A white summary panel at the top: the page title "Pipeline" in Instrument Serif, then Open pipeline (USD), Expected revenue (USD) and Open deals with the late count in `--raspberry-ink`, then the search box and "Add deal" on the right.
+- Under the figures, a ribbon of four segments, one per open stage, each as wide as its share of open value and filled in the stage colour, showing the stage name and its value.
+- Four open-stage columns of equal width on the page background. Each has a header filled solid in its stage colour (Midnight text, white on Negotiation), with name, count and a "+" button, and under it a line with Value and Expected in mono.
+- Cards are white, 12px radius, with name (semibold), organization (muted), value (mono, 16px), probability, and close date with a calendar icon. Late cards show a Raspberry dot top right, the close date in `--raspberry-ink` and the Late badge.
+- Won and Lost sit in a 300px side column to the right, each as a white panel listing its deals (name, organization, value, close date), with the count and total value "not in open totals", and a dashed drop area ("Drop here to mark won" in `--sea-ink`, "Drop here to mark lost" in muted text). They are still drop targets and still list their deals, so all six stages are on the board as the intent requires. Cards in them can be dragged back to an open column to reopen a deal.
+- While dragging, the card lifts with a stronger shadow and a placeholder shows where it will land; a drop area highlights when the card is over it.
 
 ### 4.5 Tone
 
