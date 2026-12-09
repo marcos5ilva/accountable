@@ -7,13 +7,14 @@ import {
   useReactTable,
   type ColumnDef,
   type FilterFn,
+  type Row,
   type RowData,
   type SortingFn,
   type SortingState,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useMemo, useRef, useState, type ReactNode } from "react";
 import { RowMenu } from "./RowMenu";
 
 declare module "@tanstack/react-table" {
@@ -29,7 +30,8 @@ declare module "@tanstack/react-table" {
 }
 
 const ROW_HEIGHT = 48;
-const VIRTUAL_FROM = 80;
+/** Above this many rows only the rows in view are drawn. The sample data's tables (40 rows at most) stay whole. */
+const VIRTUAL_FROM = 50;
 
 /** Lower-cased text of every searchable column of a row, joined, built once per data load. */
 function searchTextOf<T>(row: T, columns: ColumnDef<T, any>[]): string {
@@ -125,7 +127,7 @@ export function DataTable<T>({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => ROW_HEIGHT,
-    overscan: 12,
+    overscan: 6,
     enabled: virtual,
   });
   const items = virtual ? virtualizer.getVirtualItems() : [];
@@ -196,22 +198,14 @@ export function DataTable<T>({
               </tr>
             )}
             {visible.map((row) => (
-              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined}>
-                {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className={cell.column.columnDef.meta?.numeric ? "num" : undefined}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-                {hasMenu && (
-                  <td className="actions" onClick={(e) => e.stopPropagation()}>
-                    <RowMenu
-                      label={rowLabel(row.original)}
-                      onEdit={() => onEdit?.(row.original)}
-                      onDelete={() => onDelete?.(row.original)}
-                    />
-                  </td>
-                )}
-              </tr>
+              <TableRow
+                key={row.id}
+                row={row}
+                onRowClick={onRowClick}
+                onEdit={hasMenu ? onEdit : undefined}
+                onDelete={hasMenu ? onDelete : undefined}
+                rowLabel={rowLabel}
+              />
             ))}
             {padBottom > 0 && (
               <tr aria-hidden style={{ height: padBottom }}>
@@ -238,3 +232,33 @@ export function DataTable<T>({
     </div>
   );
 }
+
+interface TableRowProps<T> {
+  row: Row<T>;
+  onRowClick?: (row: T) => void;
+  onEdit?: (row: T) => void;
+  onDelete?: (row: T) => void;
+  rowLabel: (row: T) => string;
+}
+
+/** One row. Memoised: a row that stays on screen while the search or sort changes is not drawn again (R-GEN-6). */
+const TableRow = memo(function TableRow<T>({ row, onRowClick, onEdit, onDelete, rowLabel }: TableRowProps<T>) {
+  return (
+    <tr onClick={onRowClick ? () => onRowClick(row.original) : undefined}>
+      {row.getVisibleCells().map((cell) => (
+        <td key={cell.id} className={cell.column.columnDef.meta?.numeric ? "num" : undefined}>
+          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+        </td>
+      ))}
+      {(onEdit || onDelete) && (
+        <td className="actions" onClick={(e) => e.stopPropagation()}>
+          <RowMenu
+            label={rowLabel(row.original)}
+            onEdit={() => onEdit?.(row.original)}
+            onDelete={() => onDelete?.(row.original)}
+          />
+        </td>
+      )}
+    </tr>
+  );
+}) as <T>(props: TableRowProps<T>) => ReactNode;

@@ -17,7 +17,7 @@ Then, from the repo folder:
 | Install (once) | `npm install` |
 | Start the app | `npm run dev`, then open http://localhost:5173. The first start creates `data/accountable.db` with the sample data. |
 | Reset to the sample data | `npm run seed` (deletes everything you entered) |
-| Run all the tests | `npm test` (backend, frontend, end-to-end in Chrome, then the performance test) |
+| Run all the tests | `npm test` (backend, frontend, end-to-end in Chrome, then the performance test). Every suite runs even if one fails; it ends with a pass/fail summary and exits non-zero if any test failed. |
 
 The database file can be moved with the `ACCOUNTABLE_DB` environment variable. The tests use temporary databases of their own, so they never touch your data, and they can run while `npm run dev` is open. Screenshots of every screen and dialog, for checking by eye, are written to `test-results/screens/` by `npm test`.
 
@@ -33,7 +33,9 @@ The database file can be moved with the `ACCOUNTABLE_DB` environment variable. T
 - React's `<StrictMode>` is off: the app runs on Vite's dev server, where StrictMode's double rendering pushed search on 3,000 rows over the 100 ms target.
 - The Pipeline draws the first 50 cards per column, with a "Show more" button; totals always count every deal. With 3,000 deals the board loaded in 5.6 s before this and 1.2 s after.
 - Won and Lost on the board list the most recently closed deal first; dropping a card there only changes its stage.
-- Measured with 3,000 records of each kind (dev server, Linux laptop): lists load in about 0.3 s, search 50–65 ms, sort about 35 ms, status filter about 57 ms.
+- Table rows are memoised and tables draw only the rows in view from 50 rows up (the sample data's tables, 40 rows at most, are drawn whole). Before this, rendering the rows was most of the time a search took.
+- The performance test times each search, sort and filter three times and checks the median against 100 ms, so one garbage-collection pause on a busy machine doesn't fail `npm test`.
+- Measured with 3,000 records of each kind (dev server, Linux laptop under memory pressure): lists load in 0.3–0.6 s, search 40–55 ms, sort 40–70 ms, status filter about 54 ms (medians), Pipeline 1.6 s, Dashboard 0.4 s.
 
 ## Log
 
@@ -53,3 +55,4 @@ The database file can be moved with the `ACCOUNTABLE_DB` environment variable. T
 - 2026-12-06: phase 7: Pipeline board (mockup B): summary with totals, late count and stage ribbon; four open columns and Won/Lost panels; dnd-kit drags between and within columns, onto Won/Lost and back out; optimistic totals with rollback and a message; "+" per column; search with a "filtered" note. Won and Lost list the latest close first. e2e criterion 4 passes.
 - 2026-12-06: phase 8: Dashboard (mockup B): greeting with won this month, overdue and late counts; Midnight KPI block beside the revenue line chart; won/lost bar chart, sales funnel with Lost beside it, open-pipeline donut with a value/expected table; follow-ups (Overdue / Coming up, Done button) and recent activity, all linked to records. Refetched on open and after every change. The brand stage colours fail the chart-palette validator (Marigold too light; Coral/Marigold too close), so every stage mark carries its name and charts have a data table for screen readers. e2e criteria 1 and 6 pass.
 - 2026-12-06: phase 9: e2e screenshots of every screen and dialog (criterion 7), a reset test (`npm run seed`) and the performance test with 3,000 records of each kind (R-GEN-6), now part of `npm test`. To meet the targets: the search text of each row is built once per load, StrictMode is off, and the board draws 50 cards per column at first. The full `npm test` passes; the pipeline drag tests passed 18 out of 18 runs. Still to do: the manual walkthrough, Mac and Windows, and an offline run (see above).
+- 2026-12-07: `npm test` now runs `scripts/test.mjs`: every suite runs even after one fails, a summary follows, and the exit code is 1 if any test failed (checked with a failing test planted in pytest and Vitest). `AGENTS.md` says to run it before calling work finished. Its first full run failed the performance test (Deals list 1.1 s, a sort at 101 ms); fixed by memoising table rows and virtualising from 50 rows, which cut rendering per search from about 60 ms to 5 ms, and by timing each interaction three times. Full `npm test` passes: 108 backend, 56 frontend, 28 end-to-end, 5 performance.
