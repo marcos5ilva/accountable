@@ -114,11 +114,11 @@ Requirement IDs are used by the tests. "Must" items are needed for the MVP to be
 
 ### 2.10 Dashboard
 
-- **R-DASH-1** KPI row: Open pipeline (USD), Expected revenue (USD), Won this month (USD and count), Win rate over the last 12 months (won ÷ (won + lost) by count).
+- **R-DASH-1** Key figures: Open pipeline (USD), Expected revenue (USD), Won this month (USD and count, in the greeting), Revenue won over the last 12 months, and Win rate over the last 12 months (won ÷ (won + lost) by count).
 - **R-DASH-2** Line chart: revenue won per month, last 12 months including this one, by close date.
-- **R-DASH-3** Bar chart: deals won per month, same 12 months.
+- **R-DASH-3** Bar chart: deals won (and lost) per month, same 12 months.
 - **R-DASH-4** Pipeline visual: a funnel of value reaching each stage (C8), in stage colours, with Lost shown beside it.
-- **R-DASH-5** Open pipeline by stage: a stacked horizontal bar of open value per stage, with expected revenue per stage.
+- **R-DASH-5** Open pipeline by stage: a donut of open value per stage, with a table of value and expected revenue per stage.
 - **R-DASH-6** Follow-ups: two lists, Overdue and Coming up (next 14 days), each item with type, description, related record (linked), date, and a "Done" button.
 - **R-DASH-7** Recent activity: last 15 activities and stage changes, newest first, each linked to its record.
 - **R-DASH-8** All figures are computed by the backend from current data and refetched whenever the dashboard is opened or data changes.
@@ -281,12 +281,11 @@ Routes: `/` Dashboard, `/organizations`, `/organizations/:id`, `/contacts`, `/co
 
 ### 4.4 Screens
 
-**Dashboard**
-- A short greeting in Instrument Serif ("Good morning. Here's how sales are going.") and today's date.
-- Row 1: four KPI tiles. Each has a label, a large mono figure and a small comparison line (e.g. "vs last month: +$12,400" in `--sea-green-ink` or `--raspberry-ink`).
-- Row 2: "Revenue won, last 12 months" line chart (two-thirds width; Sea Green line, soft Sea Green area fill, mono axis labels, hover tooltip with month and amount) next to "Deals won per month" bar chart (one-third; Cerulean bars).
-- Row 3: "Pipeline funnel" (half; horizontal funnel bars narrowing by stage in stage colours, each labelled with value and count, Lost shown underneath in slate) next to "Open pipeline by stage" (half; one stacked bar plus a small table of value and expected revenue per stage).
-- Row 4: "Follow-ups" (Overdue first with Raspberry count, then Coming up) next to "Recent activity".
+**Dashboard** (chosen design: mockup B, "Ledger", `docs/mockups/b-ledger-dashboard.html` and `.png`, chosen 2026-12-06, inside the left-sidebar shell of 4.2 rather than the mockup's top tabs)
+- A greeting in Instrument Serif that carries Won this month: "Good morning. *$35,100* won so far this month." (the figure in `--sea-green-ink` italic, with the count on hover), then a muted line with today's date, the number of overdue follow-ups and the number of late deals.
+- Hero panel: a Midnight block on the left with four stacked KPIs in mono (Revenue won, last 12 months; Open pipeline; Expected revenue; Win rate, 12 months), each with a small sub-line (deal counts, "value × probability of close", "16 won · 3 lost"); on the right the "Revenue won per month (USD)" line chart (Sea Green line, soft area fill, mono axis labels, tooltip with month and amount).
+- Row of three: "Deals won and lost" bar chart per month (Sea Green won, slate lost); "Sales funnel (USD)" as centred bars narrowing by stage in stage colours with count and compact value, and "N deals lost along the way · $X" under it; "Open pipeline (USD)" donut in stage colours with the total in the centre and a table of value and expected revenue per stage.
+- Row of two: "Follow-ups" with Overdue and Coming up tabs (Overdue count in Raspberry), each item with type icon, description, related deal or contact and organization (linked), date and a Done button; "Recent activity" with relative time, icon and the linked record.
 - Every chart and list item links to the related records.
 
 **Organizations, Contacts, Deals**
@@ -303,6 +302,8 @@ Routes: `/` Dashboard, `/organizations`, `/organizations/:id`, `/contacts`, `/co
 - Cards are white, 12px radius, with name (semibold), organization (muted), value (mono, 16px), probability, and close date with a calendar icon. Late cards show a Raspberry dot top right, the close date in `--raspberry-ink` and the Late badge.
 - Won and Lost sit in a 300px side column to the right, each as a white panel listing its deals (name, organization, value, close date), with the count and total value "not in open totals", and a dashed drop area ("Drop here to mark won" in `--sea-ink`, "Drop here to mark lost" in muted text). They are still drop targets and still list their deals, so all six stages are on the board as the intent requires. Cards in them can be dragged back to an open column to reopen a deal.
 - While dragging, the card lifts with a stronger shadow and a placeholder shows where it will land; a drop area highlights when the card is over it.
+- Each column and the Won and Lost lists draw their first 50 cards, with a "Show N more" button below; the totals always count every deal (added during the build so a board of 3,000 deals stays quick, R-GEN-6).
+- Won and Lost list the most recently closed deal first; dropping a card on them changes only its stage.
 
 ### 4.5 Tone
 

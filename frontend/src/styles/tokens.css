@@ -1,0 +1,43 @@
+/* Design tokens (docs/spec.md 4.1). Coloured text always uses the *-ink variants (C2). */
+:root {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg: #f0f4f5;
+  --panel: #ffffff;
+  --ink: #073b4c;
+  --ink-muted: #4a6670;
+  --sea-mist: #cdd8db;
+  --sea-green: #06d6a0;
+  --sea-green-ink: #037a5c;
+  --marigold: #ffc145;
+  --marigold-ink: #8a5a00;
+  --coral: #f78c6b;
+  --coral-ink: #b5462a;
+  --cerulean: #118ab2;
+  --cerulean-ink: #0e7499;
+  --raspberry: #ef476f;
+  --raspberry-ink: #c62e55;
+  --slate: #8fa3aa;
+  --hairline: #e3eaec;
+
+  --stage-new: var(--sea-green);
+  --stage-qualified: var(--marigold);
+  --stage-proposal: var(--coral);
+  --stage-negotiation: var(--cerulean);
+  --stage-won: var(--ink);
+  --stage-lost: var(--slate);
+
+  --shadow: 0 1px 2px rgba(7, 59, 76, 0.06), 0 4px 16px rgba(7, 59, 76, 0.04);
+  --shadow-lift: 0 8px 28px rgba(7, 59, 76, 0.18), 0 2px 6px rgba(7, 59, 76, 0.1);
+  --radius-panel: 12px;
+  --radius-control: 8px;
+
+  --fs-caption: 12px;
+  --fs-body: 14px;
+  --fs-lead: 16px;
+  --fs-section: 20px;
+  --fs-title: 28px;
+  --fs-kpi: 36px;
+}
